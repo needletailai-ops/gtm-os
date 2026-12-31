@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>GTM OS</title>
+<style>
+@font-face { font-family: Jakarta; font-weight: 400; src: url(/static/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(/static/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #f4f7fb; color: #12263f; font: 15px/1.5 Jakarta, system-ui, sans-serif; }
+form { width: 100%; max-width: 360px; background: #fff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 28px; }
+.brand { display: flex; gap: 11px; align-items: center; margin-bottom: 20px; font-weight: 600; font-size: 17px; }
+label { font-weight: 600; font-size: 13px; }
+input { width: 100%; margin: 6px 0 14px; padding: 10px 12px; font: inherit; border: 1px solid #b9c6d4; border-radius: 9px; }
+button { width: 100%; padding: 10px; font: inherit; font-weight: 600; color: #fff; background: #12263f; border: 0; border-radius: 9px; cursor: pointer; }
+button:disabled { opacity: .6; } :focus-visible { outline: 3px solid #9dbfe9; outline-offset: 1px; }
+#err { margin: 12px 0 0; color: #b3261e; } #err:empty { display: none; }
+</style>
+</head>
+<body>
+<form id="f">
+  <div class="brand"><img src="/static/mark.svg" alt="" width="30" height="26">GTM OS</div>
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password" required autofocus>
+  <button id="go">Sign in</button>
+  <p id="err" role="alert"></p>
+</form>
+<script>
+document.getElementById("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const go = document.getElementById("go"), err = document.getElementById("err");
+  go.disabled = true; err.textContent = "";
+  try {
+    const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: document.getElementById("pw").value }) });
+    if (r.ok) return location.reload();
+    err.textContent = r.status === 401 ? "Wrong password." : r.status === 503 ? "Sign-in is not set up on the server yet." : "Something went wrong. Try again.";
+  } catch { err.textContent = "Could not reach the server. Try again."; }
+  go.disabled = false;
+};
+</script>
+</body>
+</html>
