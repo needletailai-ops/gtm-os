@@ -27,7 +27,15 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Tests need no database: `.venv/bin/python -m unittest discover tests`
 
 ## Deploy
-Runs as its own service, using `Procfile`. Set `APP_PASSWORD`, `APP_SECRET` and `SUPABASE_DB_URL` on the service, and run `python db.py` once against a new database.
+Its own Railway project, with its own Postgres database in the same project. On the gtm-os service set:
+
+| Variable | Value |
+|---|---|
+| `APP_PASSWORD` | The sign-in password |
+| `APP_SECRET` | A long random string |
+| `SUPABASE_DB_URL` | `${{Postgres.DATABASE_URL}}` (any Postgres address works) |
+
+`railway.json` runs `python db.py` before each deploy, which creates missing tables and never changes existing data. If the database cannot be reached, the deploy stops.
 
 ## Good to know
 - Removing a lead hides it here. The contact or LinkedIn record is kept.
