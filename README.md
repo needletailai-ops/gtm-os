@@ -35,7 +35,7 @@ Its own Railway project, with its own Postgres database in the same project. On 
 | `APP_SECRET` | A long random string |
 | `SUPABASE_DB_URL` | `${{Postgres.DATABASE_URL}}` (any Postgres address works) |
 
-`railway.json` runs `python db.py` before each deploy, which creates missing tables and never changes existing data. If the database cannot be reached, the deploy stops.
+In the service's Settings, under Deploy, set the pre-deploy command to `python db.py`. It creates missing tables and never changes existing data. If the database cannot be reached, the deploy stops. (Railway no longer reads `railway.json` on new services, so this is set there and not in the repo.)
 
 ## Good to know
 - Removing a lead hides it here. The contact or LinkedIn record is kept.
